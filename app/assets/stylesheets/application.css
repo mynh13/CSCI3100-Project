@@ -13,3 +13,11 @@
  *= require_tree .
  *= require_self
  */
+
+ .logout-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
