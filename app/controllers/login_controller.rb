@@ -1,9 +1,8 @@
 class LoginController < ApplicationController
 
+  before_action :redirect_if_logged_in, only: [:new]
   def new
-    if session[:user_id]
-      reset_session
-    end
+  
   end
 
   def create

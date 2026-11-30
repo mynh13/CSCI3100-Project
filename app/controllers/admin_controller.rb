@@ -1,6 +1,7 @@
 class AdminController < ApplicationController
 
   before_action :require_login
+  before_action :require_admin
   def index
     
   end
@@ -34,5 +35,4 @@ class AdminController < ApplicationController
         params.require(:user).permit(:email, :username, :password, :password_confirmation)
     end
 
-    
 end
