@@ -13,11 +13,12 @@ Rails.application.routes.draw do
   post '/users',  to: 'users#create'
 
   get '/lostItems', to: 'lost_items#index'
+  get '/createItems', to: 'lost_items#new'
+  post '/createItems', to: 'lost_items#create'
 
   get '/admin', to: 'admin#new'
   post '/admin', to: 'admin#create'
 
-  resources :items
   resources :users
   resources :facilities
 end

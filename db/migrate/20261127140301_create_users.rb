@@ -6,7 +6,7 @@ class CreateUsers < ActiveRecord::Migration[7.1]
       t.string :username
       t.string :contact_number
       t.integer :role
-      t.references :facility, foreign_key: true
+      t.references :facility, foreign_key: true 
 
       t.timestamps
     end

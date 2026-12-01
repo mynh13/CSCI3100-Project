@@ -10,19 +10,22 @@ class ApplicationController < ActionController::Base
     def current_user
       @current_user ||= User.find_by(id: session[:user_id])
     end
+
     def require_admin
       unless current_user&.admin?
-        redirect_to lostItems_path, alert: "You are not authorized."
+        redirect_to lostItems_path, alert: "You are not admin."
+      end
+    end
+
+    def require_admin_or_staff
+      unless current_user&.admin? || current_user&.staff?
+        redirect_to lostItems_path, alert: "You are not admin or staff."
       end
     end
 
     def redirect_if_logged_in
-      return unless current_user
-
-      if current_user.staff?
-        redirect_to facility_path(current_user.facility)
-      else
-        redirect_to lostItems_path
+      if current_user
+        redirect_to lostItems_path, alert: "This is not allowed."
       end
     end
 end

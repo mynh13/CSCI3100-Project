@@ -11,3 +11,13 @@
 <% if flash[:alert] %>
     <p style="color: red"><%= flash[:alert] %></p>
 <% end %>
+
+
+
+<% if current_user&.admin? %>
+  <%= link_to "Go to Admin Page", admin_path %>
+<% end %>
+
+<% if current_user&.staff? %>
+  <%= link_to "Go to " + current_user.facility.name + " Page", facility_path(current_user.facility) %>
+<% end %>

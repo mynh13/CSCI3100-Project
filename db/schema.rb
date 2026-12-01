@@ -23,6 +23,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_28_120234) do
     t.integer "status"
     t.date "found_date"
     t.string "category"
+    t.binary "photo"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "facility_id", null: false

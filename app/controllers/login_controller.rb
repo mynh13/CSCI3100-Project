@@ -11,20 +11,14 @@ class LoginController < ApplicationController
       if user&.authenticate(params[:password])
         session[:user_id] = user.id
 
-        if user.normal_user?
-          redirect_to lostItems_path
-        elsif user.staff?
-          redirect_to facility_path(user.facility)
-        elsif user.admin?
-          redirect_to admin_path
-        end
+        redirect_to lostItems_path
         
       else
-        flash[:alert] = "Wrong email or password."
+        flash.now[:alert] = "Wrong email or password."
         render :new, status: :unprocessable_entity
       end
     else
-      flash[:alert] = "Email not exist"
+      flash.now[:alert] = "Email not exist"
       render :new, status: :unprocessable_entity
     end
   end

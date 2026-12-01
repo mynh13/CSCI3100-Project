@@ -1,5 +1,7 @@
 class FacilitiesController < ApplicationController
   
+  before_action :require_login
+  before_action :require_admin_or_staff
   def new
     @facility = Facility.new
   end
