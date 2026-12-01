@@ -22,3 +22,12 @@
   padding: 8px 16px;
   cursor: pointer;
 }
+
+.space {
+  margin-bottom: 10px;
+}
+
+.lost-items {
+  margin-left: 70px;
+  margin-bottom: 30px;
+}

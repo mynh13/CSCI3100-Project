@@ -18,7 +18,7 @@ class AdminController < ApplicationController
     end
 
     
-    facility = Facility.find_or_create_by(name: params[:user][:facility_name]) unless params[:user][:facility_name].blank?
+    facility = Facility.find_or_create_by(name: params[:user][:facility_name].strip) unless params[:user][:facility_name].blank?
     
     @user.role = :staff
     @user.facility = facility

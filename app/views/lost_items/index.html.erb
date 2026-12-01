@@ -12,7 +12,33 @@
     <p style="color: red"><%= flash[:alert] %></p>
 <% end %>
 
-
+<% @lost_items.each do |item| %>
+  <label>Item </label><%= item.id %>
+  <div class="lost-items">
+      <label>Name:</label><br>
+      <%= item.name %>
+    <p>
+      <label>Description:</label><br>
+      <%= item.description %>
+    </p>
+    <p>
+      <label>Status:</label><br>
+      <%= item.status %>
+    </p>
+    <p>
+      <label>Facility:</label><br>
+      <%= item.facility.name %>
+    </p>
+    <p>
+      <label>Found date:</label><br>
+      <%= item.found_date %>
+    </p>
+    <p>
+      <label>Photo:</label><br>
+      <%= image_tag item.photo, width: 200 %>
+    </p>
+  </div>
+<% end %>
 
 <% if current_user&.admin? %>
   <%= link_to "Go to Admin Page", admin_path %>

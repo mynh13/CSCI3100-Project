@@ -10,19 +10,30 @@ class LostItemsController < ApplicationController
     @lost_item = LostItem.new(item_params)
     @lost_item.status = :available
     @lost_item.facility = current_user.facility
-    if @lost_item.save
-      render :new, notice: "Successfully add a new item"
+    if @lost_item.new_category.present?
+      category = Category.find_or_create_by(name: @lost_item.new_category.strip)
+      @lost_item.category = category
+    elsif params[:lost_item][:category_id].present?
+      category = Category.find(params[:lost_item][:category_id])
+      @lost_item.category = category
+    else
+      @lost_item.valid?
+      @lost_item.errors.add(:category, "must be selected or created")
+    end
+
+    if @lost_item.errors.empty? && @lost_item.save
+      redirect_to createItems_path, notice: "Successfully add a new item"
     else
       render :new, status: :unprocessable_entity
     end
   end
 
   def index
-    
+    @lost_items = LostItem.all
   end
 
   private
     def item_params
-      params.require(:lost_item).permit(:name, :description, :found_date, :category, :photo)
+      params.require(:lost_item).permit(:name, :description, :found_date, :new_category, :photo)
     end 
 end

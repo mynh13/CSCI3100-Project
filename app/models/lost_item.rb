@@ -1,5 +1,6 @@
 class LostItem < ApplicationRecord
-  validates_presence_of :name, :found_date, :category, :photo
+  validates_presence_of :name, :found_date, :photo
+  validates_uniqueness_of :name, scope: [:found_date, :description], case_sensitive: false
 
   enum :status, {
     available: 0,
@@ -10,4 +11,5 @@ class LostItem < ApplicationRecord
   has_one_attached :photo
 
   belongs_to :facility
+  belongs_to :category
 end

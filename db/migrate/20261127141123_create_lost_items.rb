@@ -5,7 +5,7 @@ class CreateLostItems < ActiveRecord::Migration[7.1]
       t.text :description
       t.integer :status
       t.date :found_date
-      t.string :category
+      t.text :new_category
       t.binary :photo
 
       t.timestamps
