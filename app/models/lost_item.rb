@@ -1,4 +1,5 @@
 class LostItem < ApplicationRecord
+  has_one_attached :photo
   validates_presence_of :name, :found_date, :photo
   validates_uniqueness_of :name, scope: [:found_date, :description], case_sensitive: false
 
@@ -8,7 +9,6 @@ class LostItem < ApplicationRecord
     collecting: 2,
     collected: 3
   }
-  has_one_attached :photo
 
   belongs_to :facility
   belongs_to :category

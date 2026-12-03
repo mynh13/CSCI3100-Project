@@ -29,7 +29,15 @@ class LostItemsController < ApplicationController
   end
 
   def index
-    @lost_items = LostItem.all
+    if current_user.staff?
+      @lost_items = LostItem.where(facility: current_user.facility)
+    else
+      @lost_items = LostItem.all
+    end
+  end
+
+  def edit
+    @lost_item = LostItem.find(params[:id])
   end
 
   private

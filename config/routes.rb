@@ -12,13 +12,10 @@ Rails.application.routes.draw do
   get '/signup', to: 'users#new'
   post '/users',  to: 'users#create'
 
-  get '/lostItems', to: 'lost_items#index'
-  get '/createItems', to: 'lost_items#new'
-  post '/createItems', to: 'lost_items#create'
-
   get '/admin', to: 'admin#new'
   post '/admin', to: 'admin#create'
 
+  resources :lost_items
   resources :users
   resources :facilities
 end

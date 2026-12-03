@@ -18,7 +18,7 @@
     <p style="color: green"><%= flash[:notice] %></p>
 <% end %>
 
-<%= form_with(model: @lost_item, url: createItems_path) do |form| %>
+<%= form_with(model: @lost_item, url: new_lost_item_path) do |form| %>
 
 <div class="space">
   <%= form.label :name, style: "display: block" %>

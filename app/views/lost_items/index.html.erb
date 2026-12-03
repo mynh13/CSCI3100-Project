@@ -38,6 +38,11 @@
       <%= image_tag item.photo, width: 200 %>
     </p>
   </div>
+  <p>
+    <% if current_user&.staff? %>
+      <%= link_to "Edit item " + item.id.to_s, edit_lost_item_path(item) %>
+    <% end %>
+  </p>
 <% end %>
 
 <% if current_user&.admin? %>

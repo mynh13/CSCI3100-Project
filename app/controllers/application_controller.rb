@@ -13,19 +13,19 @@ class ApplicationController < ActionController::Base
 
     def require_admin
       unless current_user&.admin?
-        redirect_to lostItems_path, alert: "You are not admin."
+        redirect_to lost_items_path, alert: "You are not admin."
       end
     end
 
     def require_admin_or_staff
       unless current_user&.admin? || current_user&.staff?
-        redirect_to lostItems_path, alert: "You are not admin or staff."
+        redirect_to lost_items_path, alert: "You are not admin or staff."
       end
     end
 
     def redirect_if_logged_in
       if current_user
-        redirect_to lostItems_path, alert: "This is not allowed."
+        redirect_to lost_items_path, alert: "This is not allowed."
       end
     end
 end

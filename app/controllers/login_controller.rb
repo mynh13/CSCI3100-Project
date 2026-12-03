@@ -11,7 +11,7 @@ class LoginController < ApplicationController
       if user&.authenticate(params[:password])
         session[:user_id] = user.id
 
-        redirect_to lostItems_path
+        redirect_to lost_items_path
         
       else
         flash.now[:alert] = "Wrong email or password."

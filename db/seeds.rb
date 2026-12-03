@@ -49,3 +49,22 @@ User.create!(
   role: :normal_user
 )
 
+wallet = Category.create!(
+  name: "wallet"
+)
+
+item1 = LostItem.new(
+        name: "Brown wallet",
+        description: "Have $100 inside, found at the boy's changing room",
+        status: :available,
+        found_date: Date.new(2026, 12, 1),
+        facility: UGym,
+        category: wallet
+      )
+item1.photo.attach(
+  io: File.open(Rails.root.join("db", "seed_images", "wallet.jpg")),
+  filename: "wallet.jpg",
+  content_type: "image/jpeg"
+)
+item1.save!
+
