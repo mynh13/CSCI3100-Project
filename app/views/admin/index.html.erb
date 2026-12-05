@@ -1,0 +1,20 @@
+
+<div class="logout-button">
+    <%= button_to "Logout", logout_path, method: :delete %>
+</div>
+
+<h1>Admin Page</h1>
+
+<% @facilities.each do |facility| %>
+  <p>
+    <%= link_to "Go to " + facility.name + " Page", facility_path(facility) %>
+  </p>
+<% end %>
+
+<br>
+<p>
+    <%= link_to "Create facility account", new_admin_path %>
+</p>
+<p>
+    <%= link_to "Go to Lost Items Page", lost_items_path %>
+</p>

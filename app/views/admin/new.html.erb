@@ -3,7 +3,7 @@
     <%= button_to "Logout", logout_path, method: :delete %>
 </div>
 
-<h1>Admin Page</h1>
+<h1>Create Facility Account</h1>
 
 <% if flash[:notice] %>
     <p style="color: green"><%= flash[:notice] %></p>
@@ -45,11 +45,11 @@
     </div>
 
     <p>
-      <%= form.submit "Create Facility Account" %>
+      <%= form.submit "Create" %>
     </p>
 
 <% end %>
 
 <p>
-    <%= link_to "Go to Lost Items Page", lost_items_path %>
+    <%= link_to "Back to Admin Page", admin_path %>
 </p>

@@ -10,4 +10,9 @@
 </p>
 <p>
     <%= link_to "Add lost items", new_lost_item_path %>
-</p>    
+</p> 
+<p>
+    <% if current_user&.admin? %>
+    <%= link_to "Back to Admin Page", admin_path %>
+    <% end %>
+</p>
