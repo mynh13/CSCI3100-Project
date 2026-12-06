@@ -1,15 +1,11 @@
 
-<div class="logout-button">
-    <%= button_to "Logout", logout_path, method: :delete %>
-</div>
-
 <h1>Facility: <%= @facility.name %></h1>
 
 <p>
     <%= link_to "Go to lost items page", lost_items_path %>
 </p>
 <p>
-    <%= link_to "Add lost items", new_lost_item_path %>
+    <%= link_to "Add lost items", new_lost_item_path(facility_id: @facility.id) %>
 </p> 
 <p>
     <% if current_user&.admin? %>

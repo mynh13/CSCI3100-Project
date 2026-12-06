@@ -1,8 +1,4 @@
 
-<div class="logout-button">
-    <%= button_to "Logout", logout_path, method: :delete %>
-</div>
-
 <h1>Create New Lost Item</h1>
 
 <% if @lost_item.errors.any? %>
@@ -18,43 +14,48 @@
     <p style="color: green"><%= flash[:notice] %></p>
 <% end %>
 
-<%= form_with(model: @lost_item, url: new_lost_item_path) do |form| %>
+<%= form_with(model: @lost_item) do |form| %>
+  <%= form.hidden_field :facility_id, value: @facility.id %>
 
-<div class="space">
-  <%= form.label :name, style: "display: block" %>
-  <%= form.text_field :name %>
-</div>
-<div class="space">
-  <%= form.label :description, style: "display: block" %>
-  <%= form.text_area :description, style: "width: 250px; height: 75px;" %>
-</div>
-<div class="space">
-  <%= form.label :category, style: "display: block" %>
-  <%= form.collection_select(
-      :category_id,
-      Category.all,
-      :id,
-      :name,
-      prompt: "Select Category") %>
-</div>
-<div class="space">
-  <%= form.label :new_category, "Or create a new category", style: "display: block" %>
-  <%= form.text_field :new_category %>
-</div>
-<div class="space">
-  <%= form.label :found_date, style: "display: block" %>
-  <%= form.date_field :found_date %>
-</div>
-<div class="space">
-  <%= form.label :photo, style: "display: block" %>
-  <%= form.file_field :photo, accept: "image/*" %>
-</div>
+  <div class="space">
+    <%= form.label :name, style: "display: block" %>
+    <%= form.text_field :name %>
+  </div>
+  <div class="space">
+    <%= form.label :description, style: "display: block" %>
+    <%= form.text_area :description, style: "width: 250px; height: 75px;" %>
+  </div>
+  <div class="space">
+    <label>Facility:</label>
+    <%= @facility.name %>
+  </div>
+  <div class="space">
+    <%= form.label :category, style: "display: block" %>
+    <%= form.collection_select(
+        :category_id,
+        Category.all,
+        :id,
+        :name,
+        prompt: "Select Category") %>
+  </div>
+  <div class="space">
+    <%= form.label :new_category, "Or create a new category", style: "display: block" %>
+    <%= form.text_field :new_category %>
+  </div>
+  <div class="space">
+    <%= form.label :found_date, style: "display: block" %>
+    <%= form.date_field :found_date %>
+  </div>
+  <div class="space">
+    <%= form.label :photo, style: "display: block" %>
+    <%= form.file_field :photo, accept: "image/*" %>
+  </div>
 
-<p>
-  <%= form.submit %>
-</p>
+  <p>
+    <%= form.submit %>
+  </p>
 <% end %>
 
 <p>
-  <%= link_to "Back to " + current_user.facility.name + " Page", facility_path(current_user.facility) %>
+  <%= link_to "Back to " + @facility.name + " Page", facility_path(@facility) %>
 </p>

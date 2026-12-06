@@ -16,6 +16,5 @@ Rails.application.routes.draw do
   
   resources :admin
   resources :lost_items
-  resources :users
   resources :facilities
 end

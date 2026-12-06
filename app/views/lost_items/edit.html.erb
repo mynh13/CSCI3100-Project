@@ -1,8 +1,33 @@
-<div class="logout-button">
-    <%= button_to "Logout", logout_path, method: :delete %>
-</div>
 
 <h1>Editing Item <%= @lost_item.id %></h1>
+
+
+<%= form_with model: @lost_item do |item| %>
+
+    <p>
+        <%= item.label :name %><br>
+        <%= item.text_field :name %>
+    </p>
+    <p>
+        <%= item.label :description %><br>
+        <%= item.text_area :description , style: "width: 250px; height: 75px;" %>
+    </p>
+    <p>
+        <%= item.label :found_date %><br>
+        <%= item.date_field :found_date %>
+    </p>
+    <p>
+        <label>Current Photo:</label><br>
+        <%= image_tag @lost_item.photo, width: 200 %>
+    </p>
+    <p>
+        <%= item.label :photo, "Replace Photo" %><br>
+        <%= item.file_field :photo %>
+    </p>
+
+    <%= item.submit "Update Item" %>
+
+<% end %>
 
 <p>
     <%= link_to "Go back to lost items page", lost_items_path %>
