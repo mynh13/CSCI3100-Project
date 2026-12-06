@@ -69,4 +69,5 @@ group :test do
   gem "selenium-webdriver"
 
   gem "cucumber-rails", require: false
+  gem "simplecov", require: false
 end
