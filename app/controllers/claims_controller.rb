@@ -8,7 +8,6 @@ class ClaimsController < ApplicationController
     @lost_item = LostItem.find(params[:lost_item_id])
     @claim.user = current_user
     @claim.lost_item = @lost_item
-    @claim.status = :pending
     
     if @claim.errors.empty? && @claim.save
       @lost_item.status = :claim_pending
@@ -20,13 +19,16 @@ class ClaimsController < ApplicationController
   end
 
   def accepted
-    
+    @claim = Claim.find(params[:id])
+    @claim.lost_item.update(status: :collecting)
   end
 
   def rejected
-    
+    @claim = Claim.find(params[:id])
+    @claim.lost_item.update(status: :available)
+    @claim.destroy
   end
-  
+
   private
     def claim_params
       params.require(:claim).permit(:evidence, :contact_number)

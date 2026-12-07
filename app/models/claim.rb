@@ -4,12 +4,6 @@ class Claim < ApplicationRecord
   validate :evidence_or_photo_present
   validates_presence_of :contact_number
 
-  enum :status, {
-    pending: 0,
-    accepted: 1,
-    rejected: 2
-  }
-
   belongs_to :user
   belongs_to :lost_item
 
