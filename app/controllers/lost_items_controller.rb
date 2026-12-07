@@ -36,6 +36,7 @@ class LostItemsController < ApplicationController
       @lost_items = LostItem.where(facility: current_user.facility)
     else
       @lost_items = LostItem.all
+      @lost_items = @lost_items.where.not(status: :collected)
     end
 
     if params[:category_id].present?
@@ -57,6 +58,10 @@ class LostItemsController < ApplicationController
       @lost_items = @lost_items.order("LOWER(name) ASC")
     when "name_desc"
       @lost_items = @lost_items.order("LOWER(name) DESC")
+    when "status_asc"
+      @lost_items = @lost_items.order(status: :asc)
+    else
+      @lost_items = @lost_items.order(status: :desc)
     end
   end
 

@@ -8,7 +8,9 @@
     <p style="color: red"><%= flash[:alert] %></p>
 <% end %>
 
+
 <%= form_with url: lost_items_path, method: :get do |form| %>
+<label>Filter by </label>
   <%= form.select :category_id,
     options_from_collection_for_select(
       Category.all,
@@ -24,43 +26,52 @@
       :name,
       params[:facility_id]),
     include_blank: "All facilities" %>
-  
+
+  <label style="margin-left: 20px;">Sort by </label>
   <%= form.select :sort,
     options_for_select(
       [
-        ["Newest First", "newest"],
-        ["Oldest First", "oldest"],
-        ["Name A-Z", "name_asc"],
-        ["Name Z-A", "name_desc"]
+        ["Newest Date", "newest"],
+        ["Oldest Date", "oldest"],
+        ["Name: A-Z", "name_asc"],
+        ["Name: Z-A", "name_desc"],
+        ["Avaliable first", "status_asc"],
+        ["Collecting first", "status_desc"]
       ],
       params[:sort]) %>
 
   <%= form.submit "Apply" %>
 <% end %>
+  
+<% unless @lost_items.present? %>
+  <p>
+    <label>Item not found</label>
+  </p>
+<% end %>
 
 <% @lost_items.each_with_index do |item, index| %>
-  <label>Item <%= index + 1 %></label>
+  <br><strong>Item <%= index + 1 %></strong>
   <div class="lost-items">
-      <label>Name:</label><br>
+      <strong>Name:</strong><br>
       <%= item.name %>
     <p>
-      <label>Description:</label><br>
+      <strong>Description:</strong><br>
       <%= item.description %>
     </p>
     <p>
-      <label>Status:</label><br>
+      <strong>Status:</strong><br>
       <%= item.status %>
     </p>
     <p>
-      <label>Facility:</label><br>
+      <strong>Facility:</strong><br>
       <%= item.facility.name %>
     </p>
     <p>
-      <label>Found date:</label><br>
+      <strong>Found date:</strong><br>
       <%= item.found_date %>
     </p>
     <p>
-      <label>Photo:</label><br>
+      <strong>Photo:</strong><br>
       <%= image_tag item.photo, width: 200 %>
     </p>
     <p>
