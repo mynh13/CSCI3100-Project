@@ -12,4 +12,5 @@ class LostItem < ApplicationRecord
 
   belongs_to :facility
   belongs_to :category
+  has_one :claim
 end

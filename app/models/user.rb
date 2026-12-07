@@ -11,4 +11,5 @@ class User < ApplicationRecord
 
   attr_accessor :facility_name
   belongs_to :facility, optional: true
+  has_many :claims
 end

@@ -1,6 +1,51 @@
 
 <h1>Facility: <%= @facility.name %></h1>
 
+<label>Claim:</label><br>
+<% @lost_items.each do |item| %>
+    <% if item.claim.present? %>
+        <p>
+            <%= item.name %>
+        </p>
+        <p>
+            <label>Photo:</label><br>
+            <%= image_tag item.photo, width: 200 %>
+        </p>
+        <p>
+            <label>User:</label><br>
+            <%= item.claim.user.username %>
+        </p>
+        <p>
+            <label>User email:</label><br>
+            <%= item.claim.user.email %>
+        </p>
+        <p>
+            <label>User contact no.:</label><br>
+            <%= item.claim.user.contact_number %>
+        </p>
+        <% if item.claim.evidence.present? %>
+            <p>
+                <label>Evidence:</label><br>
+                <%= item.claim.evidence %>
+            </p>
+        <% end %>
+        <% if item.claim.evidence_photo.present? %>
+            <p>
+                <label>Evidence in photo:</label><br>
+                <%= image_tag item.claim.evidence_photo, width: 200 %>
+            </p>
+        <% end %>
+        <div style="display: flex; gap: 10px;">
+            <%= button_to "Accepted", accepted_lost_item_claim_path(item, item.claim), method: :patch %>
+            <%= button_to "Rejected", rejected_lost_item_claim_path(item, item.claim), method: :patch %>
+        </div>
+    <% else %>
+        <div>
+            <label>No claim right now</label>
+        </div>
+    <% end %>
+<% end %>
+
 <p>
     <%= link_to "Go to lost items page", lost_items_path %>
 </p>

@@ -10,5 +10,6 @@ class FacilitiesController < ApplicationController
 
   def show
     @facility = Facility.find(params[:id])
+    @lost_items = @facility.lost_items.includes(:claim)
   end
 end

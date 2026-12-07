@@ -1,0 +1,34 @@
+class ClaimsController < ApplicationController
+  def new
+    @lost_item = LostItem.find(params[:lost_item_id])
+    @claim = Claim.new
+  end
+  def create
+    @claim = Claim.new(claim_params)
+    @lost_item = LostItem.find(params[:lost_item_id])
+    @claim.user = current_user
+    @claim.lost_item = @lost_item
+    @claim.status = :pending
+    
+    if @claim.errors.empty? && @claim.save
+      @lost_item.status = :claim_pending
+      @lost_item.save
+      redirect_to lost_items_path, notice: "Successfully claim an item"
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def accepted
+    
+  end
+
+  def rejected
+    
+  end
+  
+  private
+    def claim_params
+      params.require(:claim).permit(:evidence, :contact_number)
+    end
+end

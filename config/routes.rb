@@ -15,6 +15,13 @@ Rails.application.routes.draw do
   get '/admin', to: 'admin#index'
   
   resources :admin
-  resources :lost_items
+  resources :lost_items do
+    resources :claims do
+      member do
+        patch :accepted
+        patch :rejected
+      end
+    end
+  end
   resources :facilities
 end

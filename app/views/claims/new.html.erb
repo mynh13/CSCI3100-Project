@@ -1,0 +1,37 @@
+
+<h1>Claim</h1>
+
+<% if @claim.errors.any? %>
+  <div style="color: red;">
+    <ul>
+      <% @claim.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+<% if flash[:notice] %>
+    <p style="color: green"><%= flash[:notice] %></p>
+<% end %>
+
+<%= form_with(model: [@lost_item, @claim]) do |form| %>
+    <div class="space">
+        <%= form.label :contact_number, style: "display: block" %>
+        <%= form.text_field :contact_number, value: current_user.contact_number %>
+    </div>
+    <div class="space">
+        <%= form.label :evidence, "Give evidence in text", style: "display: block" %>
+        <%= form.text_area :evidence, style: "width: 250px; height: 75px;" %>
+    </div>
+    <div class="space">
+        <%= form.label :evidence_photo, "Or photo", style: "display: block" %>
+        <%= form.file_field :evidence_photo, accept: "image/*" %>
+    </div><br>
+    <p>
+        <%= form.submit %>
+    </p>
+<% end %>
+
+<p>
+    <%= link_to "Back to Lost Items Page", lost_items_path %>
+</p>

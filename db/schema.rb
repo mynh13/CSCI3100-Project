@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_01_094556) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_06_191734) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -43,6 +43,18 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_01_094556) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "claims", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "lost_item_id", null: false
+    t.text "evidence"
+    t.integer "status"
+    t.string "contact_number"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["lost_item_id"], name: "index_claims_on_lost_item_id"
+    t.index ["user_id"], name: "index_claims_on_user_id"
   end
 
   create_table "facilities", force: :cascade do |t|
@@ -79,6 +91,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_01_094556) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "claims", "lost_items"
+  add_foreign_key "claims", "users"
   add_foreign_key "lost_items", "categories"
   add_foreign_key "lost_items", "facilities"
   add_foreign_key "users", "facilities"

@@ -46,6 +46,7 @@ User.create!(
   email: "bob@example.com",
   username: "bob",
   password: "bobpassword123",
+  contact_number: "12345678",
   role: :normal_user
 )
 

@@ -33,6 +33,11 @@
       <label>Photo:</label><br>
       <%= image_tag item.photo, width: 200 %>
     </p>
+    <p>
+      <% if current_user&.normal_user? && item.available? %>
+        <%= link_to "Claim the item", new_lost_item_claim_path(item) %>
+      <% end %>
+    </p>
   </div>
   <p>
     <% if current_user&.staff? %>
