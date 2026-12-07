@@ -1,6 +1,10 @@
 
 <h1>Facility: <%= @facility.name %></h1>
 
+<% if flash[:notice] %>
+    <p style="color: green"><%= flash[:notice] %></p>
+<% end %>
+
 <label>Claim:</label><br>
 <% claims = @lost_items.select { |item| item.claim.present? } %>
 <% if claims.any? %>
@@ -45,7 +49,6 @@
             <% else %>
                 <%= button_to "Collected", collected_lost_item_claim_path(item, item.claim), method: :patch %>
             <% end %>
-            have_item = true
         <% end %>
     <% end %>
 <% else %>
@@ -64,3 +67,5 @@
     <%= link_to "Back to Admin Page", admin_path %>
     <% end %>
 </p>
+
+<br><br><br>

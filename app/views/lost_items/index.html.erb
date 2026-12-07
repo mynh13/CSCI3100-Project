@@ -8,8 +8,38 @@
     <p style="color: red"><%= flash[:alert] %></p>
 <% end %>
 
-<% @lost_items.each do |item| %>
-  <label>Item </label><%= item.id %>
+<%= form_with url: lost_items_path, method: :get do |form| %>
+  <%= form.select :category_id,
+    options_from_collection_for_select(
+      Category.all,
+      :id,
+      :name,
+      params[:category_id]),
+    include_blank: "All Categories" %>
+  
+  <%= form.select :facility_id,
+    options_from_collection_for_select(
+      Facility.all,
+      :id,
+      :name,
+      params[:facility_id]),
+    include_blank: "All facilities" %>
+  
+  <%= form.select :sort,
+    options_for_select(
+      [
+        ["Newest First", "newest"],
+        ["Oldest First", "oldest"],
+        ["Name A-Z", "name_asc"],
+        ["Name Z-A", "name_desc"]
+      ],
+      params[:sort]) %>
+
+  <%= form.submit "Apply" %>
+<% end %>
+
+<% @lost_items.each_with_index do |item, index| %>
+  <label>Item <%= index + 1 %></label>
   <div class="lost-items">
       <label>Name:</label><br>
       <%= item.name %>
@@ -38,12 +68,12 @@
         <%= link_to "Claim the item", new_lost_item_claim_path(item) %>
       <% end %>
     </p>
+    <p>
+      <% if current_user&.staff? %>
+        <%= link_to "Edit item " + (index + 1).to_s, edit_lost_item_path(item) %>
+      <% end %>
+    </p>
   </div>
-  <p>
-    <% if current_user&.staff? %>
-      <%= link_to "Edit item " + item.id.to_s, edit_lost_item_path(item) %>
-    <% end %>
-  </p>
 <% end %>
 <p>
   <% if current_user&.admin? %>
@@ -55,3 +85,5 @@
     <%= link_to "Go to " + current_user.facility.name + " Page", facility_path(current_user.facility) %>
   <% end %>
 </p>
+<br><br><br>
+

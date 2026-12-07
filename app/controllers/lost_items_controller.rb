@@ -37,6 +37,27 @@ class LostItemsController < ApplicationController
     else
       @lost_items = LostItem.all
     end
+
+    if params[:category_id].present?
+      @category = Category.find(params[:category_id])
+      @lost_items = @lost_items.where(category: @category)
+    end
+
+    if params[:facility_id].present?
+      @facility = Facility.find(params[:facility_id])
+      @lost_items = @lost_items.where(facility: @facility)
+    end
+
+    case params[:sort]
+    when "oldest"
+      @lost_items = @lost_items.order(found_date: :asc)
+    when "newest"
+      @lost_items = @lost_items.order(found_date: :desc)
+    when "name_asc"
+      @lost_items = @lost_items.order("LOWER(name) ASC")
+    when "name_desc"
+      @lost_items = @lost_items.order("LOWER(name) DESC")
+    end
   end
 
   def edit
