@@ -12,6 +12,7 @@ class LostItemsController < ApplicationController
     @lost_item = LostItem.new(item_params)
     @lost_item.status = :available
     @facility = Facility.find(params[:lost_item][:facility_id])
+    @lost_item.facility = @facility
     if @lost_item.new_category.present?
       category = Category.find_or_create_by(name: @lost_item.new_category.strip)
       @lost_item.category = category
@@ -24,7 +25,7 @@ class LostItemsController < ApplicationController
     end
 
     if @lost_item.errors.empty? && @lost_item.save
-      redirect_to new_lost_items_path, notice: "Successfully add a new item"
+      redirect_to new_lost_item_path(facility_id: @facility.id), notice: "Successfully add a new item"
     else
       render :new, status: :unprocessable_entity
     end

@@ -45,11 +45,13 @@
     <% end %>
   </p>
 <% end %>
-
-<% if current_user&.admin? %>
-  <%= link_to "Go to Admin Page", admin_path %>
-<% end %>
-
-<% if current_user&.staff? %>
-  <%= link_to "Go to " + current_user.facility.name + " Page", facility_path(current_user.facility) %>
-<% end %>
+<p>
+  <% if current_user&.admin? %>
+    <%= link_to "Go to Admin Page", admin_path %>
+  <% end %>
+</p>
+<p>
+  <% if current_user&.staff? %>
+    <%= link_to "Go to " + current_user.facility.name + " Page", facility_path(current_user.facility) %>
+  <% end %>
+</p>

@@ -37,7 +37,7 @@ RSpec.describe "LostItems", type: :request do
 
   describe "GET /lost_items/new" do
     it "loads new page" do
-      get "/lost_items/new"
+      get "/lost_items/new?facility_id=#{facility.id}"
 
       expect(response).to have_http_status(:success)
     end
@@ -58,7 +58,8 @@ RSpec.describe "LostItems", type: :request do
             description: "Black wallet",
             found_date: Date.today,
             category_id: category.id,
-            photo: file
+            photo: file,
+            facility_id: facility.id
           }
         }
       }.to change(LostItem, :count).by(1)

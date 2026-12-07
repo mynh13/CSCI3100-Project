@@ -20,6 +20,7 @@ Rails.application.routes.draw do
       member do
         patch :accepted
         patch :rejected
+        patch :collected
       end
     end
   end
