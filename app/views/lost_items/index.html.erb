@@ -36,7 +36,7 @@
         ["Name: A-Z", "name_asc"],
         ["Name: Z-A", "name_desc"],
         ["Avaliable first", "status_asc"],
-        ["Collecting first", "status_desc"]
+        ["Avaliable last", "status_desc"]
       ],
       params[:sort]) %>
 
@@ -80,7 +80,7 @@
       <% end %>
     </p>
     <p>
-      <% if current_user&.staff? %>
+      <% if current_user&.staff? && !item.collected? %>
         <%= link_to "Edit item " + (index + 1).to_s, edit_lost_item_path(item) %>
       <% end %>
     </p>

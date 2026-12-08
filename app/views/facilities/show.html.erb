@@ -8,36 +8,53 @@
 <label>Claim:</label><br>
 <% claims = @lost_items.select { |item| item.claim.present? } %>
 <% if claims.any? %>
+    <%= form_with url: facility_path(@facility), method: :get do |form| %>
+        <label style="margin-left: 20px;">Sort by </label>
+        <%= form.select :sort,
+        options_for_select(
+        [
+            ["Newest Date", "newest"],
+            ["Oldest Date", "oldest"],
+            ["Name: A-Z", "name_asc"],
+            ["Name: Z-A", "name_desc"],
+            ["Claim pending first", "status_asc"],
+            ["Collecting first", "status_desc"]
+        ],
+        params[:sort]) %>
+
+        <%= form.submit "Apply" %>
+    <% end %>
+
     <% claims.each do |item| %>
         <% if item.claim.present? %>
             <p>
                 <%= item.name %>
             </p>
             <p>
-                <label>Photo:</label><br>
+                <strong>Photo:</strong><br>
                 <%= image_tag item.photo, width: 200 %>
             </p>
             <p>
-                <label>User:</label><br>
+                <strong>User:</strong><br>
                 <%= item.claim.user.username %>
             </p>
             <p>
-                <label>User email:</label><br>
+                <strong>User email:</strong><br>
                 <%= item.claim.user.email %>
             </p>
             <p>
-                <label>User contact no.:</label><br>
+                <strong>User contact no.:</strong><br>
                 <%= item.claim.user.contact_number %>
             </p>
             <% if item.claim.evidence.present? %>
                 <p>
-                    <label>Evidence:</label><br>
+                    <strong>Evidence:</strong><br>
                     <%= item.claim.evidence %>
                 </p>
             <% end %>
             <% if item.claim.evidence_photo.present? %>
                 <p>
-                    <label>Evidence in photo:</label><br>
+                    <strong>Evidence in photo:</strong><br>
                     <%= image_tag item.claim.evidence_photo, width: 200 %>
                 </p>
             <% end %>

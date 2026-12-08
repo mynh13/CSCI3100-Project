@@ -20,7 +20,9 @@ class ClaimsController < ApplicationController
 
   def accepted
     @claim = Claim.find(params[:id])
+    @lost_item = LostItem.find(params[:lost_item_id])
     @claim.lost_item.update(status: :collecting)
+    redirect_back fallback_location: facility_path(@lost_item.facility), notice: "Claim accepted."
   end
 
   def rejected
