@@ -15,11 +15,11 @@ class LoginController < ApplicationController
         
       else
         flash.now[:alert] = "Wrong email or password."
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     else
-      flash.now[:alert] = "Email not exist"
-      render :new, status: :unprocessable_entity
+      flash.now[:alert] = "Email not exist."
+      render :new, status: :unprocessable_content
     end
   end
 
