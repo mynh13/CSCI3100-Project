@@ -1,0 +1,72 @@
+
+<h1>User Profile</h1>
+
+<% if flash[:notice] %>
+    <p style="color: green"><%= flash[:notice] %></p>
+<% end %>
+
+<h2>Personal Information</h2>
+<div class="space">
+    <strong>Username:</strong><br>
+    <%= @user.username %>
+</div>
+<div class="space">
+    <strong>Email:</strong><br>
+    <%= @user.email %>
+</div>
+<div class="space">
+    <strong>Contact Number:</strong><br>
+    <%= @user.contact_number %>
+</div>
+<p>
+    <%= link_to "Edit personal information", "/profile/edit" %>
+</p>
+
+<h2>Claims: </h2>
+<% if @claims.any? %>
+    <% @claims.each do |claim| %>
+        <% @lost_item = LostItem.find(claim.lost_item_id) %>
+        <p>
+            <strong>Item name:</strong><br>
+            <%= @lost_item.name %>
+        </p>
+        <p>
+            <strong>Photo:</strong><br>
+            <%= image_tag @lost_item.photo, width: 200 %>
+        </p>
+        <p>
+            <strong>Status:</strong><br>
+            <%= @lost_item.status %>
+        </p>
+        <p>
+            <strong>Contact number for collecting item:</strong><br>
+            <%= @lost_item.claim.contact_number %>
+        </p>
+        <% if @lost_item.claim.evidence.present? %>
+            <p>
+                <strong>Evidence:</strong><br>
+                <%= @lost_item.claim.evidence %>
+            </p>
+        <% end %>
+        <% if @lost_item.claim.evidence_photo.present? %>
+            <p>
+                <strong>Evidence in photo:</strong><br>
+                <%= image_tag @lost_item.claim.evidence_photo, width: 200 %>
+            </p>
+        <% end %>
+        <% if @lost_item.claim_pending? %>
+            <p>
+                <%= link_to "Edit claim", edit_lost_item_claim_path(@lost_item, claim) %>
+            </p>
+        <% end %>
+    <% end %>
+<% else %>
+    <p>
+        <label>There is no claim.</label>
+    </p>
+<% end %>
+
+
+<br><p>
+    <%= link_to "Go back to lost items page", lost_items_path %>
+</p>

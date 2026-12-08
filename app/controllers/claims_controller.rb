@@ -18,6 +18,19 @@ class ClaimsController < ApplicationController
     end
   end
 
+  def edit
+    @claim = Claim.find(params[:id])
+  end
+
+  def update
+    @claim = Claim.find(params[:id])
+    if @claim.update(claim_params)
+      redirect_to profile_path, notice: "Claim updated successfully."
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   def accepted
     @claim = Claim.find(params[:id])
     @lost_item = LostItem.find(params[:lost_item_id])

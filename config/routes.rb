@@ -5,12 +5,15 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   root 'login#new'
 
-  get  '/login',  to: 'login#new'
-  post '/login',  to: 'login#create'
+  get '/login', to: 'login#new'
+  post '/login', to: 'login#create'
   delete '/logout', to: 'login#destroy'
 
   get '/signup', to: 'users#new'
-  post '/users',  to: 'users#create'
+  post '/users', to: 'users#create'
+  get '/profile', to: 'users#show'
+  get '/profile/edit', to: 'users#edit'
+  patch '/profile', to: 'users#update'
 
   get '/admin', to: 'admin#index'
   

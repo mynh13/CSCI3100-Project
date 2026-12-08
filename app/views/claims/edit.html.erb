@@ -1,0 +1,45 @@
+
+<h1> Editing Claim </h1>
+
+<% if @claim.errors.any? %>
+  <div style="color: red;">
+    <ul>
+      <% @claim.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with(model: @claim, url: lost_item_claim_path) do |form| %>
+    <p>
+        <%= form.label :contact_number, "Contact number for collecting item", style: "display: block" %>
+        <%= form.text_field :contact_number %>
+    </p>
+    <p>
+        <%= form.label :evidence, style: "display: block" %>
+        <%= form.text_area :evidence, style: "width: 250px; height: 75px;" %>
+    </p>
+    <% if @claim.evidence_photo.present? %>
+        <p>
+            <label>Current evidence in photo:</label><br>
+            <%= image_tag @claim.evidence_photo, width: 200 %>
+        </p>
+        <p>
+            <label>Replace evidence in photo:</label><br>
+            <%= form.file_field :evidence_photo, accept: "image/*" %>
+        </p>
+    <% else %>
+        <p>
+            <label>Add evidence in photo:</label><br>
+            <%= form.file_field :evidence_photo, accept: "image/*" %>
+        </p>
+    <% end %>
+    <p>
+      <%= form.submit "Update" %>
+    </p>
+<% end %>
+
+<p>
+    <%= link_to "Go back to user profile", profile_path %>
+</p>
