@@ -14,7 +14,7 @@ class ClaimsController < ApplicationController
       @lost_item.save
       redirect_to lost_items_path, notice: "Successfully claim an item"
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
