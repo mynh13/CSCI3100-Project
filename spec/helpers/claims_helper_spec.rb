@@ -11,5 +11,7 @@ require 'rails_helper'
 #   end
 # end
 RSpec.describe ClaimsHelper, type: :helper do
-  pending "add some examples to (or delete) #{__FILE__}"
+   it "exists" do
+    expect(helper).to be_a(ClaimsHelper)
+  end
 end
