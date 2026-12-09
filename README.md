@@ -82,9 +82,10 @@ Reproduced by:
 bundle exec rspec
 bundle exec cucumber
 ```
-Coverage report in coverage/index.html
-Coverage of rspec: %
-Coverage of cucumber: %
+Coverage report in coverage/index.html<br>
+Coverage of rspec: 82.27%<br>
+Coverage of cucumber: 80.16%<br>
+Overall coverage: 86.91%
 
 Deployed URL
 ----

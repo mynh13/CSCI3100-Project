@@ -25,7 +25,7 @@ class AdminController < ApplicationController
     if @user.errors.empty? && @user.save
       redirect_to admin_path, notice: "Staff Account Created Successfully."
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 

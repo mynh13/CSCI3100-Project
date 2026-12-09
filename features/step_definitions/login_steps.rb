@@ -8,7 +8,8 @@ Given("a {word} exists") do |role|
   }
 
   if role == "staff"
-    content[:facility] = Facility.create!(name: "Library")
+    @facility = Facility.create!(name: "Library")
+    content[:facility] = @facility
   end
 
   @user = User.create!(content)

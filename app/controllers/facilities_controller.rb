@@ -8,6 +8,9 @@ class FacilitiesController < ApplicationController
 
   def show
     @facility = Facility.find(params[:id])
+    unless current_user.admin? || current_user.facility == @facility
+      redirect_to facility_path(current_user.facility), alert: "You cannot acceess other facilities."
+    end
     @lost_items = @facility.lost_items.includes(:claim)
     case params[:sort]
     when "oldest"

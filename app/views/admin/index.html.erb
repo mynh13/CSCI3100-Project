@@ -1,6 +1,10 @@
 
 <h1>Admin Page</h1>
 
+<% if flash[:notice] %>
+  <p style="color: green"><%= flash[:notice] %></p>
+<% end %>
+
 <% @facilities.each do |facility| %>
   <p>
     <%= link_to "Go to " + facility.name + " Page", facility_path(facility) %>

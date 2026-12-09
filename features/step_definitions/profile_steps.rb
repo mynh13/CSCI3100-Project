@@ -19,6 +19,10 @@ When("I visit edit profile page") do
   visit profile_edit_path
 end
 
+When("I visit edit claim page") do
+  visit edit_lost_item_claim_path(@claim.lost_item, @claim)
+end
+
 When("I update my contact number") do
   fill_in "Contact number", with: "12345678"
 end

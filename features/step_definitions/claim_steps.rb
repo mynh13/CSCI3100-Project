@@ -1,4 +1,4 @@
-Given("a lost item exists") do
+And("a lost item exists") do
   facility = Facility.create!(name: "Library")
   category = Category.create!(name: "Electronics")
 
@@ -6,7 +6,8 @@ Given("a lost item exists") do
     name: "Wallet",
     found_date: Date.today,
     facility: facility,
-    category: category
+    category: category,
+    status: :available
   )
 
   item.photo.attach(
