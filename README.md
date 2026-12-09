@@ -76,7 +76,7 @@ bundle exec cucumber
 
 Link to the CI run
 ----
-GitHub action:  //oscar
+GitHub action: https://github.com/mynh13/CSCI3100-Project/actions/runs/48291927618
 
 
 BDD iteration
