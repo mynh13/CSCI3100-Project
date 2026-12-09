@@ -64,7 +64,7 @@ rails db:seed
 Run
 ----
 ```sh
-                        //oscar
+rails server
 ```
 
 Test
@@ -73,6 +73,34 @@ Test
 bundle exec rspec
 bundle exec cucumber
 ```
+
+Link to the CI run
+----
+GitHub action:  //oscar
+
+
+BDD iteration
+----
+1. User story
+  As a user, I want to submit a claim for a lost item so that I can recover my property.
+2. Corresponding test
+```
+  Scenario: User submits a claim successfully
+    Given a lost item exists
+    And I am logged in as a normal user
+    When I visit the claim page
+    And I fill in claim information
+    And I press "Create Claim"
+    Then I should see "Successfully claim an item"
+```
+3. Implementation
+  For the first 4 lines, you can find the implementation in features/step_definitions/claim_steps<br>
+  For the last 2 lines, you can find the implementation in features/step_definitions/login_steps
+
+
+Reused Code and Acknowledgements
+----
+            //oscar
 
 Coverage
 ----
@@ -83,7 +111,7 @@ bundle exec rspec
 bundle exec cucumber
 ```
 Coverage report in coverage/index.html<br>
-Coverage of rspec: 82.27%<br>
+Coverage of rspec: 81.01%<br>
 Coverage of cucumber: 80.16%<br>
 Overall coverage: 86.91%
 
