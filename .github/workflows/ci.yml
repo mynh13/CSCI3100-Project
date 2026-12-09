@@ -2,6 +2,8 @@ name: Rails CI
 
 on:
   push:
+    paths:
+      - "app/**"
   pull_request:
 
 jobs:
