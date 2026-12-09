@@ -18,10 +18,13 @@ jobs:
           ruby-version: "3.3.8"
           bundler-cache: false
 
+      - name: Install app dependencies
+        run: bundle install
+
       - name: Prepare database
         run: |
           bin/rails db:create
-          bin/rails db:schema:load
+          bin/rails db:migrate
 
       - name: Run RSpec
         run: bundle exec rspec
