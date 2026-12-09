@@ -189,6 +189,8 @@ GEM
     msgpack (1.8.7)
     multi_test (1.1.0)
     mutex_m (0.3.0)
+    mysql2 (0.5.7)
+      bigdecimal
     net-imap (0.6.8)
       date
       net-protocol
@@ -372,6 +374,7 @@ DEPENDENCIES
   debug
   importmap-rails
   jbuilder
+  mysql2
   puma (>= 5.0)
   rails (~> 7.1.6)
   rspec-rails
@@ -452,6 +455,7 @@ CHECKSUMS
   msgpack (1.8.7) sha256=dfefec761b5f9047e6e8d95d2c7f8af4b3725d984a01942adc533aa819a2df33
   multi_test (1.1.0) sha256=e9e550cdd863fb72becfe344aefdcd4cbd26ebf307847f4a6c039a4082324d10
   mutex_m (0.3.0) sha256=cfcb04ac16b69c4813777022fdceda24e9f798e48092a2b817eb4c0a782b0751
+  mysql2 (0.5.7) sha256=ba09ede515a0ae8a7192040a1b778c0fb0f025fa5877e9be895cd325fa5e9d7b
   net-imap (0.6.8) sha256=eb30bb62227b64a3af6b518b04b2375113d69f68f15de59b0193b07d98acf6d9
   net-pop (0.1.2) sha256=848b4e982013c15b2f0382792268763b748cce91c9e91e36b0f27ed26420dff3
   net-protocol (0.4.0) sha256=f9f90c8c6f64794a45160bf422177a336db12809de3beeeaa26b88fcd2e8c853
