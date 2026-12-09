@@ -8,23 +8,23 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
-  steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Set up Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: "3.3.8"
-        bundler-cache: false
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.8"
+          bundler-cache: false
 
-    - name: Prepare database
-      run: |
-        bin/rails db:create
-        bin/rails db:schema:load
+      - name: Prepare database
+        run: |
+          bin/rails db:create
+          bin/rails db:schema:load
 
-    - name: Run RSpec
-      run: bundle exec rspec
+      - name: Run RSpec
+        run: bundle exec rspec
 
-    - name: Run Cucumber
-      run: bundle exec cucumber
+      - name: Run Cucumber
+        run: bundle exec cucumber
