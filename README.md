@@ -117,7 +117,7 @@ Overall coverage: 86.91%
 
 Deployed URL
 ----
-                            //oscar
+csci3100-project-production-d490ea30.up.railway.app
 
 Demo Accounts
 ----
