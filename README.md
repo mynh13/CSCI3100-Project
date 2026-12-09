@@ -49,8 +49,7 @@ Runtime Version
 ----
 * Ruby 3.3.8
 * Rails 7.1.6
-* SQLite3 for development
-* MySQL for production      //oscar
+* SQLite3
 
 Setup
 ----
@@ -100,7 +99,21 @@ BDD iteration
 
 Reused Code and Acknowledgements
 ----
-            //oscar
+This project was developed using Ruby on Rails 7 and several open-source libraries:
+
+Rails framework
+RSpec Rails for automated testing
+Cucumber and Capybara for acceptance testing
+SimpleCov for code coverage analysis
+SQLite3 for local database development
+Railway for application deployment
+The team also referenced the official documentation of:
+
+Ruby on Rails Guides
+RSpec Documentation
+Cucumber Documentation
+Railway Documentation
+AI-assisted tools, including Microsoft Copilot and ChatGPT, were used for debugging assistance, test development ideas, and deployment troubleshooting. All generated code and solutions were reviewed, tested, and modified by the project team.
 
 Coverage
 ----
