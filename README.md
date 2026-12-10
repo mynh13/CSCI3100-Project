@@ -13,20 +13,20 @@ Features
 ----
 Normal user:
 * Register and login
-* Brower lost items list
+* Browse lost items list
 * Sort and filter the lost items
 * Claim items
 * User profile for manage personal information and claim
 
 Facility staff:
-* Brower lost items only belong to corresponding facility
+* Browse lost items only belong to corresponding facility
 * Create lost items
 * Edit their own facility's lost items
 * Manage claims
 * Sort and filter the lost items and claims
 
 Admin:
-* Brower lost items list
+* Browse lost items list
 * Create facility staff account
 * Brower all facility pages
 
