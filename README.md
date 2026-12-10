@@ -2,8 +2,8 @@
 
 Group Member
 ----
-1. Yau Ngo Hin          SID: 1155235926
-2. Yeung Cheuk Lok      SID: 1155235524
+1. Yau Ngo Hin            SID: 1155235926
+2. Yeung Cheuk Lok Oscar  SID: 1155235524
 
 Topic
 ----
